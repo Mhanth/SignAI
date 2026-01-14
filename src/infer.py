@@ -4,7 +4,6 @@ Requires a trained model in `models/`.
 import os
 from collections import deque, Counter
 from pathlib import Path
-
 import cv2
 import mediapipe as mp
 import numpy as np
