@@ -1,6 +1,3 @@
-"""Real-time inference: reads webcam, predicts gestures and composes simple sentences.
-Requires a trained model in `models/`.
-"""
 import os
 from collections import deque, Counter
 from pathlib import Path

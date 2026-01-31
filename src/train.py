@@ -1,6 +1,3 @@
-"""Train a classifier from data/*.npz files.
-Supports sequence LSTM training if sequences have length >1, otherwise trains RandomForest on single-frame data.
-"""
 import os
 from pathlib import Path
 import numpy as np
@@ -8,13 +5,9 @@ import joblib
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
-
-
 DATA_DIR = Path('data')
 MODELS_DIR = Path('models')
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
-
-
 def load_data():
     files = list(DATA_DIR.glob('*.npz'))
     X = []
