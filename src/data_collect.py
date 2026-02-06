@@ -2,11 +2,8 @@
 Records fixed-length landmark sequences and saves them to `data/` as .npz files.
 """
 import argparse
-import os
-import time
 from datetime import datetime
 from pathlib import Path
-from collections import deque
 
 import cv2
 import mediapipe as mp

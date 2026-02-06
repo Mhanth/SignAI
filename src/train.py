@@ -22,7 +22,15 @@ def load_data():
     for f in files:
         d = np.load(f)
         arr = d['data']
-        label = str(d['label'])
+        label_raw = d['label']
+        if isinstance(label_raw, np.ndarray):
+            try:
+                label = label_raw.item()
+            except ValueError:
+                label = label_raw
+        else:
+            label = label_raw
+        label = str(label)
         X.append(arr)
         y.append(label)
     return X, y
@@ -42,6 +50,10 @@ def train():
     print('Labels:', label_enc.classes_)
 
     if max(unique_lens) > 1:
+        if len(unique_lens) > 1:
+            print('Found mixed sequence lengths:', sorted(unique_lens))
+            print('Please collect sequences with consistent length before training.')
+            return
         # Train LSTM on sequences — assume equal lengths
         # Import TensorFlow lazily so static-only installs don't require tensorflow
         try:

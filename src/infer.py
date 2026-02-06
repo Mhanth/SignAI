@@ -31,6 +31,8 @@ def load_model_and_encoder():
     """
     le_path = MODELS_DIR / 'label_encoder.pkl'
     label_enc = joblib.load(le_path) if le_path.exists() else None
+    if label_enc is None:
+        raise FileNotFoundError('Missing label encoder in models/. Run train.py first.')
 
     # Check for sequence model (TensorFlow)
     seq_model_dir = MODELS_DIR / 'seq_model'
