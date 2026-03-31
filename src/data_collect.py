@@ -9,7 +9,7 @@ from pathlib import Path
 from collections import deque
 
 import cv2
-import mediapipe as mp
+import importlib
 import numpy as np
 
 from utils import landmarks_to_array
@@ -21,7 +21,15 @@ def ensure_dir(p):
 
 def record_sequence(label, seq_len, samples, cam_id=0):
     ensure_dir("data")
-    mp_hands = mp.solutions.hands
+    try:
+        mp_solutions = importlib.import_module('mediapipe.solutions')
+        mp_hands = mp_solutions.hands
+    except Exception:
+        print('\nERROR: your installed MediaPipe does not expose the legacy `mp.solutions` API.')
+        print('Either install a compatible MediaPipe release:')
+        print('  pip install "mediapipe==0.8.10"')
+        return
+
     hands = mp_hands.Hands(static_image_mode=False, max_num_hands=1, min_detection_confidence=0.5)
     cap = cv2.VideoCapture(cam_id)
 

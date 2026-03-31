@@ -8,7 +8,13 @@ def landmarks_to_array(hand_landmarks):
     """
     if hand_landmarks is None:
         return None
-    pts = np.array([[lm.x, lm.y, lm.z] for lm in hand_landmarks.landmark], dtype=np.float32)
+    # Accept either an object with a `.landmark` list (mp.solutions) or
+    # a plain iterable of landmark-like objects (tasks API)
+    if hasattr(hand_landmarks, 'landmark'):
+        src = hand_landmarks.landmark
+    else:
+        src = hand_landmarks
+    pts = np.array([[lm.x, lm.y, lm.z] for lm in src], dtype=np.float32)
     # Use wrist (index 0) as origin
     origin = pts[0].copy()
     pts -= origin
